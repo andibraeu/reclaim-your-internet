@@ -27,10 +27,12 @@ location: Berlin
 community: Freifunk Berlin   # optional
 url: https://…               # optional
 kind: community          # community | stand | vortrag | konferenz | sonstiges
-highlight: true          # optional, „Event des Monats“
+highlight: true          # optional, siehe unten
 ---
 Kurze Beschreibung.
 ```
+
+**Highlights:** Mit `highlight: true` wird ein Event als Highlight markiert. Das nächste anstehende oder gerade laufende Highlight erscheint groß auf der Startseite. Ist es vorbei, rückt beim täglichen Rebuild automatisch das nächste nach. Gibt es keins, fällt der Block weg.
 
 Das Schema steht in `src/content.config.ts`. Ein fehlerhafter Eintrag lässt den Build fehlschlagen, statt eine kaputte Seite zu erzeugen. Aus allen Events entsteht automatisch der Kalender-Feed `/events.ics`.
 

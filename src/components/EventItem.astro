@@ -10,7 +10,7 @@ const { Content } = await render(event);
 const kinds: Record<string, string> = { community: 'Community', stand: 'Stand', vortrag: 'Vortrag', konferenz: 'Konferenz', sonstiges: 'Sonstiges' };
 ---
 <li class:list={['event', { highlight: d.highlight }]}>
-  <h3>{d.url ? <a href={d.url}>{d.title}</a> : d.title}<span class="tag">{kinds[d.kind]}</span></h3>
+  <h3>{d.url ? <a href={d.url}>{d.title}</a> : d.title}<span class="tag">{kinds[d.kind]}</span>{d.highlight && <span class="tag star">Highlight</span>}</h3>
   <p class="meta">{formatRange(d.start, d.end, d.dateNote)} · {d.location}{d.community && ` · ${d.community}`}</p>
   <Content />
 </li>

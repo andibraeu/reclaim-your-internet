@@ -2,13 +2,17 @@
 import Base from '../layouts/Base.astro';
 import EventItem from '../components/EventItem.astro';
 import { getCollection } from 'astro:content';
-import { url, ARCHIVE_URL } from '../lib';
+import { url, ARCHIVE_URL, formatRange } from '../lib';
+import { render } from 'astro:content';
 
 const today = new Date(new Date().toISOString().slice(0, 10));
-const upcoming = (await getCollection('events'))
+const future = (await getCollection('events'))
   .filter((e) => (e.data.end ?? e.data.start) >= today)
-  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
-  .slice(0, 3);
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+// Das nächste (oder gerade laufende) Highlight-Event wird oben beworben
+const highlight = future.find((e) => e.data.highlight);
+const HighlightContent = highlight ? (await render(highlight)).Content : null;
+const upcoming = future.filter((e) => e !== highlight).slice(0, 3);
 ---
 <Base>
   <div class="hero">
@@ -20,6 +24,19 @@ const upcoming = (await getCollection('events'))
       <a class="button secondary" href={url('events/')}>Events 2027</a>
     </div>
   </div>
+
+  {highlight && (
+    <section class="featured">
+      <div class="wrap">
+        <p class="featured-label">{highlight.data.start <= today ? 'Gerade läuft' : 'Nächstes Highlight'}</p>
+        <h2>{highlight.data.title}</h2>
+        <p class="featured-meta">{formatRange(highlight.data.start, highlight.data.end, highlight.data.dateNote)} · {highlight.data.location}{highlight.data.community && ` · ${highlight.data.community}`}</p>
+        {HighlightContent && <div class="featured-text"><HighlightContent /></div>}
+        {highlight.data.url && <a class="button dark" href={highlight.data.url}>Mehr erfahren</a>}
+        <a class="button secondary" href={url('events/')}>Alle Events</a>
+      </div>
+    </section>
+  )}
 
   <section>
     <div class="wrap">
