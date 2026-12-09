@@ -5,6 +5,8 @@
   "description": "Kampagnenwebsite „Reclaim your Internet“ – 25 Jahre Freifunk",
   "scripts": {
     "dev": "astro dev",
+    "fetch-services": "node scripts/fetch-services.mjs",
+    "prebuild": "node scripts/fetch-services.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

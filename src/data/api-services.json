@@ -1,0 +1,94 @@
+{
+  "source": "https://api.freifunk.net/data/ffSummarizedDir.json",
+  "fetchedAt": "2026-12-09T15:30:00Z",
+  "communities": [
+    {
+      "id": "hannover",
+      "name": "Freifunk Hannover",
+      "url": "https://hannover.freifunk.net/",
+      "services": [
+        {
+          "name": "stats",
+          "description": "graphana of some technical details",
+          "externalUri": "https://stats.ffh.zone/",
+          "internalUri": "https://stats.ffh.zone/"
+        }
+      ]
+    },
+    {
+      "id": "luebeck",
+      "name": "Freifunk Lübeck",
+      "url": "https://luebeck.freifunk.net/",
+      "services": [
+        {
+          "name": "git",
+          "description": "Gitlab instance",
+          "externalUri": "https://git.chaotikum.org/freifunk-luebeck/",
+          "internalUri": "https://git.chaotikum.org/freifunk-luebeck/"
+        },
+        {
+          "name": "grafana",
+          "description": "Grafana statistics",
+          "externalUri": "https://monitor.luebeck.freifunk.net/",
+          "internalUri": "https://monitor.luebeck.freifunk.net/"
+        }
+      ]
+    },
+    {
+      "id": "ulm",
+      "name": "Freifunk Ulm",
+      "url": "https://www.freifunk-ulm.de",
+      "services": [
+        {
+          "name": "Mattermost",
+          "description": "Unser Community Chat",
+          "externalUri": "https://chat.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "DNS-over-HTTPS",
+          "description": "DNS-over-HTTPS Server",
+          "externalUri": "doh.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "DNS-over-TLS",
+          "description": "DNS-over-TLS Server",
+          "externalUri": "dot.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "Etherpad",
+          "description": "Öffentliche Etherpad Instanz",
+          "externalUri": "https://ffmuc.net/pad/",
+          "internalUri": ""
+        },
+        {
+          "name": "CryptPad",
+          "description": "Öffentliche CryptPad Instanz",
+          "externalUri": "https://cryptpad.ffmuc.net/",
+          "internalUri": ""
+        },
+        {
+          "name": "Freifunk Meet",
+          "description": "Öffentliche Jitsi Instanz",
+          "externalUri": "https://meet.ffmuc.net",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "luxembourg",
+      "name": "luxembourg",
+      "url": "https://freifunk.lu/",
+      "services": [
+        {
+          "name": "Node sales",
+          "description": "Buy freifunk nodes from us online",
+          "externalUri": "https://tickets.c3l.lu/freifunklux/ffnodessale/",
+          "internalUri": ""
+        }
+      ]
+    }
+  ]
+}

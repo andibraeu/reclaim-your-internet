@@ -92,3 +92,17 @@ section.alt { background: var(--ff-grey); }
 
 .site-footer { background: var(--ff-dark); color: #ddd; padding: 2rem 0; font-size: .95rem; }
 .site-footer a { color: var(--ff-yellow); }
+
+/* Fließtext-Seiten */
+.prose { max-width: 44rem; }
+.prose h2 { margin-top: 2.25rem; color: var(--ff-magenta); }
+.lead { font-size: 1.2rem; }
+
+/* Dienste */
+.service-group { margin-top: 2.5rem; }
+.service-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.service-list li { padding: .5rem 0; border-bottom: 1px solid var(--ff-grey); }
+.service-list .meta { color: var(--ff-muted); font-size: .95rem; }
+.card .meta { color: var(--ff-muted); font-size: .9rem; margin: -.5rem 0 .5rem; }
+.callout { background: var(--ff-yellow); padding: 1.25rem 1.5rem; border-radius: var(--radius); margin-top: 2rem; }
+.callout a { color: var(--ff-dark); font-weight: 700; }
