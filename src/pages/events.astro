@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import EventItem from '../components/EventItem.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib';
+import { meetups } from '../data/meetups';
 
 const events = (await getCollection('events')).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
 const monthFmt = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -25,6 +26,17 @@ const PAD_URL = 'https://hedgedoc.ffmuc.net/h6LGOyXmRyauH4UXKXnEdw?edit';
           <ul class="events">{list.map((event) => <EventItem event={event} />)}</ul>
         </>
       ))}
+
+      <h2 class="month">Regelmäßige Online-Treffen</h2>
+      <p>Hier kannst du jederzeit vorbeischauen und Freifunker*innen kennenlernen.</p>
+      <ul class="events">
+        {meetups.map((m) => (
+          <li class="event">
+            <h3><a href={m.url}>{m.title}</a><span class="tag">{m.community}</span></h3>
+            <p class="meta">{m.when} · {m.where}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
