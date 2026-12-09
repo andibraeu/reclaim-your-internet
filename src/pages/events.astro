@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import EventItem from '../components/EventItem.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../lib';
+
+const events = (await getCollection('events')).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+const monthFmt = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const groups = new Map<string, typeof events>();
+for (const e of events) {
+  const key = monthFmt.format(e.data.start);
+  groups.set(key, [...(groups.get(key) ?? []), e]);
+}
+const PAD_URL = 'https://hedgedoc.ffmuc.net/h6LGOyXmRyauH4UXKXnEdw?edit';
+---
+<Base title="Events" description="Alle Freifunk-Events im Jubiläumsjahr 2027.">
+  <section>
+    <div class="wrap">
+      <h1>Events im Jubiläumsjahr</h1>
+      <p>Communitytreffen, Stände und Vorträge rund um 25 Jahre Freifunk. Hervorgehobene Events unterstützen wir besonders.</p>
+      <p><a class="button" href={url('events.ics')}>Kalender abonnieren (ICS)</a> <a class="button secondary" href={PAD_URL}>Event eintragen</a></p>
+      {[...groups].map(([month, list]) => (
+        <>
+          <h2 class="month">{month}</h2>
+          <ul class="events">{list.map((event) => <EventItem event={event} />)}</ul>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

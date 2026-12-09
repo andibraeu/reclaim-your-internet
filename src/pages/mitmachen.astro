@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { FREIFUNK_URL } from '../lib';
+const PAD_URL = 'https://hedgedoc.ffmuc.net/h6LGOyXmRyauH4UXKXnEdw?edit';
+---
+<Base title="Mitmachen" description="So machst du beim Freifunk-Jubiläum mit.">
+  <section>
+    <div class="wrap">
+      <h1>Mitmachen</h1>
+      <div class="cards">
+        <div class="card"><h3>Community finden</h3><p>In vielen Städten und Regionen gibt es Freifunk-Gruppen. Finde eine in deiner Nähe und schau beim nächsten Treffen vorbei.</p><a href={FREIFUNK_URL}>Zu freifunk.net</a></div>
+        <div class="card"><h3>Knoten aufstellen</h3><p>Mit einem günstigen Router wirst du selbst Teil des Netzes und teilst deinen Internetzugang mit der Nachbarschaft.</p><a href={FREIFUNK_URL}>So geht's</a></div>
+        <div class="card"><h3>Event eintragen</h3><p>Ihr plant 2027 ein Treffen, einen Stand oder einen Vortrag? Tragt ihn ein, wir nehmen ihn in den Kalender auf.</p><a href={PAD_URL}>Zum Event-Pad</a></div>
+        <div class="card"><h3>Geschichte erzählen</h3><p>Was hat eure Community in 25 Jahren erlebt? Wir sammeln Berichte für das Jubiläumsjahr.</p></div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { TIMELINE_URL } from '../lib';
+---
+<Base title="Timeline" description="25 Jahre Freifunk: die Meilensteine der Communities auf einer Karte.">
+  <section>
+    <div class="wrap">
+      <h1>25 Jahre Freifunk: die Timeline</h1>
+      <p>Die Meilensteine der Freifunk-Communities auf einer Karte. <a href={TIMELINE_URL}>Timeline im Vollbild öffnen</a></p>
+      <iframe class="embed" src={TIMELINE_URL} title="Freifunk-Timeline" loading="lazy"></iframe>
+    </div>
+  </section>
+</Base>

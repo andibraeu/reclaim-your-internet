@@ -1,0 +1,53 @@
+# Reclaim your Internet – 25 Jahre Freifunk
+
+Kampagnenwebsite für das Freifunk-Jubiläumsjahr 2027. Gebaut mit [Astro](https://astro.build/) als rein statische Seite.
+
+Vorschau: https://andibraeu.github.io/reclaim-your-internet/
+
+## Lokal starten
+
+```sh
+nvm use        # Node-Version aus .nvmrc
+npm ci
+npm run dev    # http://localhost:4321/reclaim-your-internet/
+npm run build  # Ergebnis in dist/
+```
+
+## Event eintragen
+
+Jedes Event ist eine Markdown-Datei in `src/content/events/`, z. B. `2027-05-wcw.md`:
+
+```md
+---
+title: Wireless Community Weekend
+start: 2027-05-01
+end: 2027-05-03          # optional
+dateNote: Anfang Mai     # optional, wenn der Termin noch nicht feststeht
+location: Berlin
+community: Freifunk Berlin   # optional
+url: https://…               # optional
+kind: community          # community | stand | vortrag | konferenz | sonstiges
+highlight: true          # optional, „Event des Monats“
+---
+Kurze Beschreibung.
+```
+
+Das Schema steht in `src/content.config.ts`. Ein fehlerhafter Eintrag lässt den Build fehlschlagen, statt eine kaputte Seite zu erzeugen. Aus allen Events entsteht automatisch der Kalender-Feed `/events.ics`.
+
+## Gestaltung
+
+Farben, Schriften und Abstände stehen als CSS-Variablen in `src/styles/global.css`, angelehnt an freifunk.net. Das Artwork zum Logo kommt nach `public/` und ersetzt `favicon.svg` bzw. das Bild in `src/layouts/Base.astro`.
+
+## Wartung
+
+- **Renovate** (`renovate.json`) hält Abhängigkeiten aktuell: Astro-Pakete als Gruppe, Patch/Minor werden automatisch gemergt, wenn der Build grün ist, Major-Updates kommen als PR. Dafür muss die [Renovate-App](https://github.com/apps/renovate) für das Repo aktiviert sein.
+- Versionen sind exakt gepinnt (`.npmrc`: `save-exact`), die Node-Version steht in `.nvmrc`.
+- Jeder PR wird gebaut. Die Seite wird täglich neu gebaut, damit vergangene Events von der Startseite verschwinden.
+
+## Hosting
+
+Aktuell GitHub Pages (`.github/workflows/build.yml`). Für eigene Infrastruktur reicht es, mit anderen Umgebungsvariablen zu bauen und `dist/` auszuliefern:
+
+```sh
+SITE=https://reclaim.example.org BASE=/ npm run build
+```

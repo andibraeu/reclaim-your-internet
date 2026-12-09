@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import { url, FREIFUNK_URL, ARCHIVE_URL } from '../lib';
+
+interface Props { title?: string; description?: string }
+const { title, description = 'Reclaim your Internet – 25 Jahre Freifunk. Freie Netze von der Nachbarschaft für die Nachbarschaft.' } = Astro.props;
+const fullTitle = title ? `${title} · Reclaim your Internet` : 'Reclaim your Internet · 25 Jahre Freifunk';
+const path = Astro.url.pathname;
+const nav = [
+  { href: url(''), label: 'Start' },
+  { href: url('events/'), label: 'Events' },
+  { href: url('timeline/'), label: 'Timeline' },
+  { href: url('mitmachen/'), label: 'Mitmachen' },
+];
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="text/calendar" title="Freifunk-Events 2027" href={url('events.ics')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url('')}>
+          <img class="brand-mark" src={url('favicon.svg')} alt="" width="36" height="36" />
+          <span>Reclaim your Internet<small>25 Jahre Freifunk</small></span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+          <ul class="nav">
+            {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Eine Kampagne der Freifunk-Communities zum 25. Geburtstag. Mehr auf <a href={FREIFUNK_URL}>freifunk.net</a> und im <a href={ARCHIVE_URL}>Freifunk-Archiv</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

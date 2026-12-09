@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import EventItem from '../components/EventItem.astro';
+import { getCollection } from 'astro:content';
+import { url, ARCHIVE_URL } from '../lib';
+
+const today = new Date(new Date().toISOString().slice(0, 10));
+const upcoming = (await getCollection('events'))
+  .filter((e) => (e.data.end ?? e.data.start) >= today)
+  .sort((a, b) => a.data.start.getTime() - b.data.start.getTime())
+  .slice(0, 3);
+---
+<Base>
+  <div class="hero">
+    <div class="wrap">
+      <span class="badge">25 Jahre Freifunk · 2002–2027</span>
+      <h1>Reclaim your <span>Internet</span></h1>
+      <p>Seit 25 Jahren bauen Menschen in ganz Deutschland ihre eigenen Netze: offen, nicht-kommerziell und von der Nachbarschaft für die Nachbarschaft. Feier mit uns und hol dir dein Netz zurück.</p>
+      <a class="button" href={url('mitmachen/')}>Mitmachen</a>
+      <a class="button secondary" href={url('events/')}>Events 2027</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Warum „Reclaim your Internet“?</h2>
+      <div class="cards">
+        <div class="card"><h3>Eigene Infrastruktur</h3><p>Freifunk zeigt seit 2002, dass Netze nicht großen Konzernen gehören müssen. Communities betreiben sie selbst.</p></div>
+        <div class="card"><h3>Offen für alle</h3><p>Jede und jeder kann einen Knoten aufstellen, das Netz nutzen und mitgestalten. Ohne Anmeldung, ohne Datensammelei.</p></div>
+        <div class="card"><h3>Gemeinsam lernen</h3><p>Freifunk ist auch ein Ort, an dem Menschen Technik verstehen, ausprobieren und weitergeben.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Nächste Events</h2>
+      <ul class="events">
+        {upcoming.map((event) => <EventItem event={event} />)}
+      </ul>
+      <p><a href={url('events/')}>Alle Events ansehen</a> · <a href={url('events.ics')}>Kalender abonnieren (ICS)</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cards">
+      <div class="card">
+        <h3>25 Jahre in der Timeline</h3>
+        <p>Von den ersten Dachantennen bis heute: die Meilensteine der Communities auf einer Karte.</p>
+        <a href={url('timeline/')}>Zur Timeline</a>
+      </div>
+      <div class="card">
+        <h3>Aus dem Archiv</h3>
+        <p>Was Freifunk über die Jahre in den sozialen Medien geteilt hat, durchsuchbar im Archiv.</p>
+        <a href={ARCHIVE_URL}>Zum Archiv</a>
+      </div>
+    </div>
+  </section>
+</Base>
