@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { url } from '../lib';
+import { url, groupApiServices, isInternalOnly } from '../lib';
 import api from '../data/api-services.json';
 
 const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -10,6 +10,7 @@ const gemeinsam = withContent.filter((s) => s.data.scale === 'gemeinsam');
 const zuhause = withContent.filter((s) => s.data.scale === 'zuhause');
 
 const isLink = (u: string) => /^https?:\/\//.test(u);
+const apiGroups = groupApiServices(api.communities);
 const fetched = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'Europe/Berlin' }).format(new Date(api.fetchedAt));
 const API_INFO = 'https://github.com/freifunk/directory.api.freifunk.net';
 ---
@@ -53,18 +54,23 @@ const API_INFO = 'https://github.com/freifunk/directory.api.freifunk.net';
     <div class="wrap">
       <h2>Aus der Freifunk-API</h2>
       <p>Diese Dienste haben Communities selbst in der Freifunk-API eingetragen. Stand: {fetched}.</p>
-      {api.communities.map((c) => (
+      {apiGroups.map((g) => (
         <div class="service-group">
-          <h3>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</h3>
+          <h3>
+            {g.communities.map((c, i) => (
+              <>{i > 0 && ', '}{c.url ? <a href={c.url}>{c.name}</a> : c.name}</>
+            ))}
+          </h3>
           <ul class="service-list">
-            {c.services.map((s) => {
+            {g.services.map((s) => {
               const uri = s.externalUri || s.internalUri;
+              const internal = !s.externalUri || isInternalOnly(uri);
               return (
                 <li>
-                  <strong>{isLink(uri) ? <a href={uri}>{s.name}</a> : s.name}</strong>
+                  <strong>{isLink(uri) && !internal ? <a href={uri}>{s.name}</a> : s.name}</strong>
                   {s.description && ` – ${s.description}`}
-                  {!isLink(uri) && <span class="meta"> · <code>{uri}</code></span>}
-                  {!s.externalUri && <span class="meta"> · nur im Freifunk-Netz erreichbar</span>}
+                  {(!isLink(uri) || internal) && <span class="meta"> · <code>{uri}</code></span>}
+                  {internal && <span class="meta"> · nur im Freifunk-Netz erreichbar</span>}
                 </li>
               );
             })}
