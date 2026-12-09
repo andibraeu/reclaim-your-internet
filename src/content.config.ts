@@ -18,4 +18,16 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { events };
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    // gemeinsam: auf Community-Servern, zuhause: am eigenen Router oder Rechner
+    scale: z.enum(['gemeinsam', 'zuhause']),
+    community: z.string().optional(),
+    url: z.string().url().optional(),
+    order: z.number().default(100),
+  }),
+});
+
+export const collections = { events, services };

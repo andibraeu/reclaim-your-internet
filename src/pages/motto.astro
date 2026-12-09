@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib';
+---
+<Base title="Das Motto" description="Reclaim your Internet: vom Konsumieren zum Mitgestalten. Warum Freifunk jetzt auch die Dienste zurückholt.">
+  <section>
+    <div class="wrap prose">
+      <h1>Reclaim your Internet</h1>
+      <p class="lead">Vom Konsumieren zum Mitgestalten: Warum wir uns nach 25 Jahren eigener Netze jetzt auch die Dienste zurückholen.</p>
+
+      <h2>Vom Konsumieren zum Mitgestalten</h2>
+      <p>Das Internet wurde als Netz gebaut, in dem alle gleich sind: Jeder Anschluss kann empfangen und senden, jede und jeder kann eigene Inhalte und Dienste anbieten. Davon ist wenig übrig geblieben. Heute sind wir vor allem Nutzer*innen der Plattformen weniger großer Anbieter. Wir laden hoch, was sie erlauben, und sehen, was sie uns zeigen. Wer selbst etwas betreiben will, gilt schnell als Sonderfall.</p>
+      <p>Freifunk hat diese Idee nie aufgegeben. Unsere Netze gehören denen, die sie aufbauen. „Reclaim your Internet“ heißt für uns, diese Rolle zurückzuholen: vom Konsumieren zum Mitgestalten.</p>
+
+      <h2>Netze haben wir. Jetzt geht es um die Dienste.</h2>
+      <p>Seit es Freifunk gibt, wollen wir nicht nur Zugang zum Internet schaffen, sondern auch eigene Dienste anbieten. Das Netz aufzubauen war dabei immer der einfachere Teil: Router flashen, aufstellen, fertig. Dienste anzubieten war deutlich schwieriger. Und was es gab, war oft nur innerhalb des Freifunk-Netzes erreichbar. Das hat die Nutzung stark eingeschränkt.</p>
+
+      <h2>Warum jetzt?</h2>
+      <p>Lange waren die Angebote der großen Anbieter schlicht bequemer als alles, was man selbst betreiben konnte. Das ändert sich gerade. Selbst gehostete Alternativen sind inzwischen richtig gut, leicht zu bedienen und für alle nutzbar, nicht nur für Technikbegeisterte. Viele Freifunk-Communities zeigen schon heute, wie das aussieht.</p>
+
+      <h2>Groß gedacht: gemeinsam im Rechenzentrum</h2>
+      <p>Einige Communities betreiben Server in Rechenzentren und haben viel Erfahrung mit Hosting. Auf ihnen laufen heute schon Videokonferenzen mit Jitsi, Chats mit Matrix, Dateien und Kalender in Nextcloud, Wikis und natürlich die eigenen Websites. Dazu kommen Dienste speziell für Freifunk: Firmware-Builder und Seiten, auf denen man die passende Firmware für seinen Router findet. Andere Gruppen können sich anschließen und gemeinsam Dienste anbieten. Kein Verein muss alles allein stemmen.</p>
+
+      <h2>Klein gedacht: zu Hause am Router</h2>
+      <p>Nicht jeder Dienst braucht ein Rechenzentrum. Schon jetzt betreiben Freifunker*innen zu Hause Empfänger, die Flugzeuge per ADS-B verfolgen, eigene Wetterstationen oder Gateways, die Meshtastic- und MeshCore-Funkgeräte miteinander verbinden. Solche Dienste sollen einfacher werden, direkt am eigenen Freifunk-Router oder auf einem kleinen Rechner daneben, und erreichbar für alle. Das geht über öffentliche IPv6-Adressen oder über Weiterleitungen, die sich weitgehend automatisch einrichten lassen. Mit Werkzeugen wie sig0namectl arbeiten wir daran, dass sich solche Dienste im Netz von selbst finden lassen.</p>
+
+      <h2>Ein Angebot, keine Vorschrift</h2>
+      <p>„Reclaim your Internet“ ist eine Einladung. Jede Community entscheidet selbst, ob und wie sie mitmacht. Wir bringen Menschen zusammen, teilen Wissen und bauen gemeinsam die Werkzeuge, die es dafür braucht.</p>
+
+      <h2>Mach mit</h2>
+      <p>Du betreibst schon einen Dienst in deiner Community oder hast Lust, es auszuprobieren? Schau dir an, <a href={url('dienste/')}>was heute schon läuft</a>, komm zu unserem Treffen auf dem 40C3 oder <a href={url('mitmachen/')}>melde dich bei uns</a>.</p>
+    </div>
+  </section>
+</Base>

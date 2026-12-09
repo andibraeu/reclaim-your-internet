@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { url } from '../lib';
+import api from '../data/api-services.json';
+
+const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const withContent = await Promise.all(all.map(async (s) => ({ ...s, Content: (await render(s)).Content })));
+const gemeinsam = withContent.filter((s) => s.data.scale === 'gemeinsam');
+const zuhause = withContent.filter((s) => s.data.scale === 'zuhause');
+
+const isLink = (u: string) => /^https?:\/\//.test(u);
+const fetched = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'Europe/Berlin' }).format(new Date(api.fetchedAt));
+const API_INFO = 'https://github.com/freifunk/directory.api.freifunk.net';
+---
+<Base title="Was geht im Netz?" description="Dienste, die Freifunk-Communities heute schon selbst betreiben: von Jitsi bis zur Wetterstation.">
+  <section>
+    <div class="wrap">
+      <h1>Was geht im Netz?</h1>
+      <p class="lead">Freifunk-Communities betreiben schon heute viele Dienste selbst, von Videokonferenzen im Rechenzentrum bis zur Wetterstation auf dem Dach. Eine Auswahl.</p>
+
+      <div class="service-group">
+        <h2>Gemeinsam betrieben</h2>
+        <p>Auf Servern der Communities, offen für alle.</p>
+        <div class="cards">
+          {gemeinsam.map(({ data, Content }) => (
+            <div class="card">
+              <h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
+              {data.community && <p class="meta">{data.community}</p>}
+              <Content />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="service-group">
+        <h2>Zu Hause betrieben</h2>
+        <p>Am eigenen Router oder einem kleinen Rechner daneben.</p>
+        <div class="cards">
+          {zuhause.map(({ data, Content }) => (
+            <div class="card">
+              <h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
+              {data.community && <p class="meta">{data.community}</p>}
+              <Content />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Aus der Freifunk-API</h2>
+      <p>Diese Dienste haben Communities selbst in der Freifunk-API eingetragen. Stand: {fetched}.</p>
+      {api.communities.map((c) => (
+        <div class="service-group">
+          <h3>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</h3>
+          <ul class="service-list">
+            {c.services.map((s) => {
+              const uri = s.externalUri || s.internalUri;
+              return (
+                <li>
+                  <strong>{isLink(uri) ? <a href={uri}>{s.name}</a> : s.name}</strong>
+                  {s.description && ` – ${s.description}`}
+                  {!isLink(uri) && <span class="meta"> · <code>{uri}</code></span>}
+                  {!s.externalUri && <span class="meta"> · nur im Freifunk-Netz erreichbar</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      <div class="callout">
+        <strong>Eure Community betreibt auch Dienste?</strong> Tragt sie im Abschnitt <code>services</code> eurer Freifunk-API-Datei ein, dann erscheinen sie hier automatisch. <a href={API_INFO}>So funktioniert die Freifunk-API</a>
+      </div>
+    </div>
+  </section>
+</Base>

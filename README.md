@@ -36,6 +36,25 @@ Kurze Beschreibung.
 
 Das Schema steht in `src/content.config.ts`. Ein fehlerhafter Eintrag lässt den Build fehlschlagen, statt eine kaputte Seite zu erzeugen. Aus allen Events entsteht automatisch der Kalender-Feed `/events.ics`.
 
+## Dienste („Was geht im Netz?“)
+
+Die Seite `/dienste/` hat zwei Quellen:
+
+- **Eigene Einträge** in `src/content/services/`, eine Markdown-Datei pro Beispiel. `scale` ist `gemeinsam` (Community-Server) oder `zuhause` (eigener Router/Rechner), dazu optional `community`, `url` und `order` für die Reihenfolge:
+
+  ```md
+  ---
+  title: "Eigene Wetterstation"
+  scale: zuhause
+  community: "Freifunk Musterstadt"
+  url: https://wetter.example.org/
+  order: 20
+  ---
+  Kurze Beschreibung.
+  ```
+
+- **Die Freifunk-API**: Vor jedem Build holt `scripts/fetch-services.mjs` den `services`-Abschnitt aller Communities aus `https://api.freifunk.net/data/ffSummarizedDir.json` und schreibt ihn nach `src/data/api-services.json`. Ist die API nicht erreichbar oder leer, bleibt der gespeicherte Stand erhalten. Von Hand aktualisieren: `npm run fetch-services`.
+
 ## Gestaltung
 
 Farben, Schriften und Abstände stehen als CSS-Variablen in `src/styles/global.css`, angelehnt an freifunk.net. Das Artwork zum Logo kommt nach `public/` und ersetzt `favicon.svg` bzw. das Bild in `src/layouts/Base.astro`.
