@@ -48,3 +48,57 @@ export function isInternalOnly(uri: string) {
   const tld = host.split('.').pop() ?? '';
   return host.includes('.') && /^ff[a-z]+$/.test(tld);
 }
+
+export const API_URL = 'https://api.freifunk.net/data/ffSummarizedDir.json';
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+
+/** Rohdaten der Freifunk-API (ffSummarizedDir.json) in Communities mit Diensten umwandeln */
+export function parseApiDirectory(dir: Record<string, any>): ApiCommunity[] {
+  return Object.entries(dir ?? {})
+    .map(([id, c]) => ({
+      id,
+      name: str(c?.name) || id,
+      url: str(c?.url),
+      services: (Array.isArray(c?.services) ? c.services : [])
+        .map((s: any) => ({
+          name: str(s?.serviceName),
+          description: str(s?.serviceDescription),
+          externalUri: str(s?.externalUri),
+          internalUri: str(s?.internalUri),
+        }))
+        .filter((s: ApiService) => s.name && (s.externalUri || s.internalUri)),
+    }))
+    .filter((c) => c.services.length > 0)
+    .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+}
+
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
+const isWebLink = (u: string) => /^https?:\/\//i.test(u);
+
+/** HTML für die API-Dienste; wird beim Build und im Browser gleich verwendet */
+export function renderServiceGroups(groups: ServiceGroup[]): string {
+  return groups
+    .map((g) => {
+      const heading = g.communities
+        .map((c) => (isWebLink(c.url) ? `<a href="${esc(c.url)}">${esc(c.name)}</a>` : esc(c.name)))
+        .join(', ');
+      const items = g.services
+        .map((s) => {
+          const uri = s.externalUri || s.internalUri;
+          const internal = !s.externalUri || isInternalOnly(uri);
+          const name = isWebLink(uri) && !internal ? `<a href="${esc(uri)}">${esc(s.name)}</a>` : esc(s.name);
+          return (
+            `<li><strong>${name}</strong>` +
+            (s.description ? ` – ${esc(s.description)}` : '') +
+            (!isWebLink(uri) || internal ? `<span class="meta"> · <code>${esc(uri)}</code></span>` : '') +
+            (internal ? '<span class="meta"> · nur im Freifunk-Netz erreichbar</span>' : '') +
+            '</li>'
+          );
+        })
+        .join('');
+      return `<div class="service-group"><h3>${heading}</h3><ul class="service-list">${items}</ul></div>`;
+    })
+    .join('');
+}

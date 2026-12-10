@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { url, groupApiServices, isInternalOnly } from '../lib';
+import { groupApiServices, renderServiceGroups } from '../lib';
 import api from '../data/api-services.json';
 
 const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -9,8 +9,7 @@ const withContent = await Promise.all(all.map(async (s) => ({ ...s, Content: (aw
 const gemeinsam = withContent.filter((s) => s.data.scale === 'gemeinsam');
 const zuhause = withContent.filter((s) => s.data.scale === 'zuhause');
 
-const isLink = (u: string) => /^https?:\/\//.test(u);
-const apiGroups = groupApiServices(api.communities);
+const apiHtml = renderServiceGroups(groupApiServices(api.communities));
 const fetched = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long', timeZone: 'Europe/Berlin' }).format(new Date(api.fetchedAt));
 const API_INFO = 'https://github.com/freifunk/directory.api.freifunk.net';
 ---
@@ -53,33 +52,34 @@ const API_INFO = 'https://github.com/freifunk/directory.api.freifunk.net';
   <section class="alt">
     <div class="wrap">
       <h2>Aus der Freifunk-API</h2>
-      <p>Diese Dienste haben Communities selbst in der Freifunk-API eingetragen. Stand: {fetched}.</p>
-      {apiGroups.map((g) => (
-        <div class="service-group">
-          <h3>
-            {g.communities.map((c, i) => (
-              <>{i > 0 && ', '}{c.url ? <a href={c.url}>{c.name}</a> : c.name}</>
-            ))}
-          </h3>
-          <ul class="service-list">
-            {g.services.map((s) => {
-              const uri = s.externalUri || s.internalUri;
-              const internal = !s.externalUri || isInternalOnly(uri);
-              return (
-                <li>
-                  <strong>{isLink(uri) && !internal ? <a href={uri}>{s.name}</a> : s.name}</strong>
-                  {s.description && ` – ${s.description}`}
-                  {(!isLink(uri) || internal) && <span class="meta"> · <code>{uri}</code></span>}
-                  {internal && <span class="meta"> · nur im Freifunk-Netz erreichbar</span>}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+      <p>Diese Dienste haben Communities selbst in der Freifunk-API eingetragen. <span id="api-status">Stand: {fetched}.</span></p>
+      <div id="api-services" set:html={apiHtml} />
       <div class="callout">
         <strong>Eure Community betreibt auch Dienste?</strong> Tragt sie im Abschnitt <code>services</code> eurer Freifunk-API-Datei ein, dann erscheinen sie hier automatisch. <a href={API_INFO}>So funktioniert die Freifunk-API</a>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  // Aktuelle Daten direkt im Browser aus der Freifunk-API laden. Klappt das
+  // nicht (offline, kein CORS, API down), bleibt der Stand vom Build stehen.
+  import { API_URL, parseApiDirectory, groupApiServices, renderServiceGroups } from '../lib';
+
+  const target = document.getElementById('api-services');
+  const status = document.getElementById('api-status');
+  if (target) {
+    fetch(API_URL, { signal: AbortSignal.timeout(15_000) })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((dir) => {
+        const communities = parseApiDirectory(dir);
+        if (communities.length === 0) throw new Error('keine Dienste in der Antwort');
+        target.innerHTML = renderServiceGroups(groupApiServices(communities));
+        if (status) status.textContent = 'Live aus der API geladen.';
+      })
+      .catch((err) => console.warn('Freifunk-API nicht erreichbar, zeige Stand vom Build:', err));
+  }
+</script>
