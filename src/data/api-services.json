@@ -1,7 +1,192 @@
 {
-  "source": "https://api.freifunk.net/data/ffSummarizedDir.json",
-  "fetchedAt": "2026-12-09T15:30:00Z",
+  "source": "http://127.0.0.1:8766/ffSummarizedDir.json",
+  "fetchedAt": "2026-12-05T13:26:38Z",
   "communities": [
+    {
+      "id": "aachen",
+      "name": "Freifunk Aachen",
+      "url": "https://freifunk-aachen.de",
+      "services": [
+        {
+          "name": "Speedtest",
+          "description": "Test Internet Speed",
+          "externalUri": "https://speed.freifunk-aachen.de/",
+          "internalUri": ""
+        },
+        {
+          "name": "Monitoring",
+          "description": "Grafana for Node Stats",
+          "externalUri": "https://grafana.freifunk-aachen.de",
+          "internalUri": ""
+        },
+        {
+          "name": "Jitsi",
+          "description": "Free Public Jitsi Server",
+          "externalUri": "https://meet.freifunk-aachen.de",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "dillingen-donau",
+      "name": "Freifunk Dillingen-Donau",
+      "url": "https://freifunk-dillingen-donau.de",
+      "services": [
+        {
+          "name": "Mattermost",
+          "description": "Unser Community Chat",
+          "externalUri": "https://chat.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "DNS-over-HTTPS",
+          "description": "DNS-over-HTTPS Server",
+          "externalUri": "doh.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "DNS-over-TLS",
+          "description": "DNS-over-TLS Server",
+          "externalUri": "dot.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "Etherpad",
+          "description": "Öffentliche Etherpad Instanz",
+          "externalUri": "https://ffmuc.net/pad/",
+          "internalUri": ""
+        },
+        {
+          "name": "CryptPad",
+          "description": "Öffentliche CryptPad Instanz",
+          "externalUri": "https://cryptpad.ffmuc.net/",
+          "internalUri": ""
+        },
+        {
+          "name": "Freifunk Meet",
+          "description": "Öffentliche Jitsi Instanz",
+          "externalUri": "https://meet.ffmuc.net",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "dithmarschen",
+      "name": "Freifunk Dithmarschen",
+      "url": "https://dithmarschen.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "duesseldorf",
+      "name": "Freifunk Düsseldorf",
+      "url": "https://freifunk-duesseldorf.de",
+      "services": [
+        {
+          "name": "Jitsi Meet",
+          "description": "video meetings",
+          "externalUri": "https://jitsi.freifunk-duesseldorf.de/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "hamburg",
+      "name": "Freifunk Hamburg",
+      "url": "https://hamburg.freifunk.net/",
+      "services": [
+        {
+          "name": "Speicher",
+          "description": "Seafile",
+          "externalUri": "https://speicher.hamburg.freifunk.net/",
+          "internalUri": "https://speicher.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Formular",
+          "description": "Knoten-Anmeldeformular",
+          "externalUri": "https://formular.hamburg.freifunk.net/",
+          "internalUri": "https://formular.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Hamburg-Seite",
+          "description": "Netzseite",
+          "externalUri": "https://hamburg.freifunk.net/",
+          "internalUri": "https://hamburg.freifunk.net/"
+        },
+        {
+          "name": "IRC",
+          "description": "Internet Relay Chat",
+          "externalUri": "irc://irc.hackint.org/ffhh",
+          "internalUri": "irc://irc.hackint.org/ffhh"
+        },
+        {
+          "name": "Knoten",
+          "description": "Knoten mit dem du gerade verbunden bist",
+          "externalUri": "",
+          "internalUri": "http://knoten.ffhh/"
+        },
+        {
+          "name": "Knotenkarte",
+          "description": "Zugangspunkte",
+          "externalUri": "https://map.hamburg.freifunk.net/",
+          "internalUri": "https://map.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Media",
+          "description": "Mediendateien: Audio, Video, Bilder, Dokumente, Aufkleber, Poster...",
+          "externalUri": "https://media.hamburg.freifunk.net/",
+          "internalUri": "https://media.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Mumble",
+          "description": "Sprachkonferenz",
+          "externalUri": "mumble://mumble.freifunk.net/",
+          "internalUri": "mumble://mumble.freifunk.net/"
+        },
+        {
+          "name": "NTP",
+          "description": "Zeitsynchronisation",
+          "externalUri": "",
+          "internalUri": "ntp://1.ntp.services.ffhh/"
+        },
+        {
+          "name": "CryptPad",
+          "description": "Kollaboratives schreiben",
+          "externalUri": "https://pad.hamburg.freifunk.net/",
+          "internalUri": "https://pad.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Start",
+          "description": "Startseite",
+          "externalUri": "",
+          "internalUri": "http://start.ffhh/"
+        },
+        {
+          "name": "Statistik",
+          "description": "Statistik des Netzes",
+          "externalUri": "https://stats.hamburg.freifunk.net/",
+          "internalUri": "https://stats.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Updates",
+          "description": "Firmware für die Knoten",
+          "externalUri": "https://updates.hamburg.freifunk.net/",
+          "internalUri": "https://updates.hamburg.freifunk.net/"
+        },
+        {
+          "name": "Wiki",
+          "description": "Hamburger Wiki",
+          "externalUri": "https://wiki.freifunk.net/Hamburg",
+          "internalUri": "https://wiki.freifunk.net/Hamburg"
+        }
+      ]
+    },
     {
       "id": "hannover",
       "name": "Freifunk Hannover",
@@ -12,6 +197,99 @@
           "description": "graphana of some technical details",
           "externalUri": "https://stats.ffh.zone/",
           "internalUri": "https://stats.ffh.zone/"
+        }
+      ]
+    },
+    {
+      "id": "hassberge",
+      "name": "Freifunk Haßberge",
+      "url": "http://www.freifunk-hassberge.de/",
+      "services": [
+        {
+          "name": "Webserver und owncloud im Test",
+          "description": "",
+          "externalUri": "",
+          "internalUri": "10.50.56.100"
+        },
+        {
+          "name": "Teeworlds-Game-Server",
+          "description": "",
+          "externalUri": "",
+          "internalUri": "10.50.56.123"
+        }
+      ]
+    },
+    {
+      "id": "kiel",
+      "name": "Freifunk Kiel",
+      "url": "https://freifunk.in-kiel.de/",
+      "services": [
+        {
+          "name": "Kiel-Seite",
+          "description": "Netzseite",
+          "externalUri": "https://freifunk.in-kiel.de/",
+          "internalUri": "http://www.ffki/"
+        },
+        {
+          "name": "Knoten",
+          "description": "Knoten mit dem du gerade verbunden bist",
+          "externalUri": "",
+          "internalUri": "http://node.ffki/"
+        },
+        {
+          "name": "Knotenkarte",
+          "description": "Zugangspunkte",
+          "externalUri": "https://mesh.freifunk.in-kiel.de/",
+          "internalUri": "http://mesh.ffki/"
+        },
+        {
+          "name": "NTP",
+          "description": "Zeitsynchronisation",
+          "externalUri": "",
+          "internalUri": "ntp://1.ntp.services.ffki/"
+        },
+        {
+          "name": "opkg",
+          "description": "OpenWRT and Gluon Package Repo",
+          "externalUri": "",
+          "internalUri": "http://opkg.services.ffki/"
+        },
+        {
+          "name": "Wiki",
+          "description": "Kieler Wiki",
+          "externalUri": "https://wiki.freifunk.in-kiel.de/",
+          "internalUri": "http://wiki.ffki/"
+        },
+        {
+          "name": "Freifon",
+          "description": "Freifon ist SIP via Freifunk",
+          "externalUri": "",
+          "internalUri": "http://freifon.ffki/freifon-webgui/"
+        },
+        {
+          "name": "Debian",
+          "description": "Debian Paket Mirror",
+          "externalUri": "",
+          "internalUri": "http://debian.ffki/debian/"
+        },
+        {
+          "name": "Updates",
+          "description": "Firmware für die Knoten",
+          "externalUri": "https://freifunk.in-kiel.de/firmware",
+          "internalUri": "http://1.updates.services.ffki/firmware/"
+        }
+      ]
+    },
+    {
+      "id": "lauf_an_der_pegnitz",
+      "name": "Freifunk Lauf an der Pegnitz",
+      "url": "https://freifunk-franken.de/",
+      "services": [
+        {
+          "name": "CommunityNas",
+          "description": "https://wiki.freifunk-franken.de/w/Dienste/CommunityNas",
+          "externalUri": "",
+          "internalUri": "10.50.88.40"
         }
       ]
     },
@@ -31,6 +309,235 @@
           "description": "Grafana statistics",
           "externalUri": "https://monitor.luebeck.freifunk.net/",
           "internalUri": "https://monitor.luebeck.freifunk.net/"
+        }
+      ]
+    },
+    {
+      "id": "muenchen",
+      "name": "Freifunk München",
+      "url": "https://ffmuc.net/",
+      "services": [
+        {
+          "name": "Mattermost",
+          "description": "Unser Community Chat",
+          "externalUri": "https://chat.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "DNS-over-HTTPS",
+          "description": "DNS-over-HTTPS Server",
+          "externalUri": "doh.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "DNS-over-TLS",
+          "description": "DNS-over-TLS Server",
+          "externalUri": "dot.ffmuc.net",
+          "internalUri": ""
+        },
+        {
+          "name": "Etherpad",
+          "description": "Öffentliche Etherpad Instanz",
+          "externalUri": "https://ffmuc.net/pad/",
+          "internalUri": ""
+        },
+        {
+          "name": "CryptPad",
+          "description": "Öffentliche CryptPad Instanz",
+          "externalUri": "https://cryptpad.ffmuc.net/",
+          "internalUri": ""
+        },
+        {
+          "name": "Freifunk Meet",
+          "description": "Öffentliche Jitsi Instanz",
+          "externalUri": "https://meet.ffmuc.net",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "neumuenster",
+      "name": "Freifunk Neumünster",
+      "url": "https://nms.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "cuxhaven",
+      "name": "Freifunk Nord",
+      "url": "https://nord.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "nordfriesland",
+      "name": "Freifunk Nordfriesland",
+      "url": "https://nord.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "timmendorfer_strand",
+      "name": "Freifunk Ostholstein",
+      "url": "https://ostholstein.freifunk.net",
+      "services": [
+        {
+          "name": "Knoten",
+          "description": "Knoten mit dem du gerade verbunden bist",
+          "externalUri": "",
+          "internalUri": "http://node.ffoh/"
+        },
+        {
+          "name": "Knotenkarte",
+          "description": "Zugangspunkte",
+          "externalUri": "https://coco.ffoh.de/meshviewer/",
+          "internalUri": ""
+        },
+        {
+          "name": "NTP",
+          "description": "Zeitsynchronisation",
+          "externalUri": "",
+          "internalUri": "ntp://1.ntp.services.ffoh/"
+        },
+        {
+          "name": "Updates",
+          "description": "Firmware für die Knoten",
+          "externalUri": "https://ostholstein.freifunk.net/firmware/",
+          "internalUri": "http://1.updates.services.ffoh/firmware/"
+        }
+      ]
+    },
+    {
+      "id": "ploen",
+      "name": "Freifunk Plön",
+      "url": "https://ploen.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "potsdam",
+      "name": "Freifunk Potsdam e.V.",
+      "url": "https://freifunk-potsdam.de",
+      "services": [
+        {
+          "name": "LibreSpeed",
+          "description": "",
+          "externalUri": "",
+          "internalUri": "http://speed.ffp.name/"
+        }
+      ]
+    },
+    {
+      "id": "quedlinburg",
+      "name": "Freifunk Quedlinburg",
+      "url": "https://harz.freifunk.net",
+      "services": [
+        {
+          "name": "Knoten",
+          "description": "Lokale Seite des Knoten auf dem der Client eingelogt ist.",
+          "externalUri": "",
+          "internalUri": "http://knoten.ffharz/"
+        },
+        {
+          "name": "Knotenkarte",
+          "description": "Knotenuebersicht",
+          "externalUri": "http://map.harz.freifunk.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "rendsburg-eckernfoerde",
+      "name": "Freifunk Rendsburg-Eckernfoerde",
+      "url": "https://nord.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "mannheim",
+      "name": "Freifunk Rhein-Neckar",
+      "url": "https://www.freifunk-rhein-neckar.de",
+      "services": [
+        {
+          "name": "Pads",
+          "description": "Etherpad Server",
+          "externalUri": "https://pads.ffrn.de/",
+          "internalUri": ""
+        },
+        {
+          "name": "Grafana",
+          "description": "Networks Statistics",
+          "externalUri": "https://stats.ffrn.de/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "segeberg",
+      "name": "Freifunk Segeberg",
+      "url": "https://nord.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "stade",
+      "name": "Freifunk Stade",
+      "url": "https://stade.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "sylt",
+      "name": "Freifunk Sylt",
+      "url": "https://nord.freifunk.net",
+      "services": [
+        {
+          "name": "Jabber",
+          "description": "FFNord / Hamburg Jabber Server",
+          "externalUri": "https://xmpp.ffnord.net/",
+          "internalUri": ""
         }
       ]
     },
@@ -78,6 +585,19 @@
       ]
     },
     {
+      "id": "wiesbaden",
+      "name": "Freifunk Wiesbaden",
+      "url": "http://wiesbaden.freifunk.net",
+      "services": [
+        {
+          "name": "PirateBox",
+          "description": "",
+          "externalUri": "",
+          "internalUri": "http://piratebox.user.ffwi.org"
+        }
+      ]
+    },
+    {
       "id": "luxembourg",
       "name": "luxembourg",
       "url": "https://freifunk.lu/",
@@ -87,6 +607,37 @@
           "description": "Buy freifunk nodes from us online",
           "externalUri": "https://tickets.c3l.lu/freifunklux/ffnodessale/",
           "internalUri": ""
+        }
+      ]
+    },
+    {
+      "id": "weimarnetz",
+      "name": "weimarnetz",
+      "url": "https://weimarnetz.de",
+      "services": [
+        {
+          "name": "Website weimarnetz.de",
+          "description": "auto generated by olsr nameservice plugin",
+          "externalUri": "",
+          "internalUri": "http://10.63.1.10:80"
+        },
+        {
+          "name": "VPN-hideandseek::5001",
+          "description": "auto generated by olsr nameservice plugin",
+          "externalUri": "",
+          "internalUri": "http://10.63.1.5:80"
+        },
+        {
+          "name": "Flugzeuge ueber Berlin",
+          "description": "auto generated by olsr nameservice plugin",
+          "externalUri": "",
+          "internalUri": "http://10.64.32.36:8080"
+        },
+        {
+          "name": "Rene sein Buero",
+          "description": "auto generated by olsr nameservice plugin",
+          "externalUri": "",
+          "internalUri": "http://10.63.161.1:80/webcam"
         }
       ]
     }

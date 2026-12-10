@@ -54,6 +54,7 @@ Die Seite `/dienste/` hat zwei Quellen:
   ```
 
 - **Die Freifunk-API**: Vor jedem Build holt `scripts/fetch-services.mjs` den `services`-Abschnitt aller Communities aus `https://api.freifunk.net/data/ffSummarizedDir.json` und schreibt ihn nach `src/data/api-services.json`. Ist die API nicht erreichbar oder leer, bleibt der gespeicherte Stand erhalten. Von Hand aktualisieren: `npm run fetch-services`.
+- **Im Browser** lädt `/dienste/` die API-Daten zusätzlich live nach (wie die Timeline) und ersetzt damit den Stand vom Build. Klappt der Abruf nicht, etwa ohne CORS-Header auf api.freifunk.net, bleibt der Build-Stand stehen. Aufbereitung und HTML stecken in `src/lib.ts` und werden für Build und Browser gleich verwendet.
 
 ## Gestaltung
 
