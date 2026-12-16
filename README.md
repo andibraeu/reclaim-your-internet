@@ -2,14 +2,12 @@
 
 Kampagnenwebsite für das Freifunk-Jubiläumsjahr 2027. Gebaut mit [Astro](https://astro.build/) als rein statische Seite.
 
-Vorschau: https://andibraeu.github.io/reclaim-your-internet/
-
 ## Lokal starten
 
 ```sh
 nvm use        # Node-Version aus .nvmrc
 npm ci
-npm run dev    # http://localhost:4321/reclaim-your-internet/
+npm run dev    # http://localhost:4321/
 npm run build  # Ergebnis in dist/
 ```
 
@@ -64,11 +62,46 @@ Farben, Schriften und Abstände stehen als CSS-Variablen in `src/styles/global.c
 
 - **Renovate** (`renovate.json`) hält Abhängigkeiten aktuell: Astro-Pakete als Gruppe, Patch/Minor werden automatisch gemergt, wenn der Build grün ist, Major-Updates kommen als PR. Dafür muss die [Renovate-App](https://github.com/apps/renovate) für das Repo aktiviert sein.
 - Versionen sind exakt gepinnt (`.npmrc`: `save-exact`), die Node-Version steht in `.nvmrc`.
-- Jeder PR wird gebaut. Die Seite wird täglich neu gebaut, damit vergangene Events von der Startseite verschwinden.
+- Jeder PR wird gebaut. Die Seite wird täglich neu gebaut, damit vergangene Events von der Startseite verschwinden und die API-Daten frisch bleiben.
 
 ## Hosting
 
-Aktuell GitHub Pages (`.github/workflows/build.yml`). Für eigene Infrastruktur reicht es, mit anderen Umgebungsvariablen zu bauen und `dist/` auszuliefern:
+Die Seite läuft auf einem eigenen Webserver (Apache mit Froxlor). Der Ablauf:
+
+1. **GitHub Actions** (`.github/workflows/build.yml`) baut die Seite bei jedem Push auf `main` und täglich um 4:17 UTC.
+2. Das Ergebnis landet als einzelner Commit im Branch **`deploy`** (wird jedes Mal überschrieben, wächst also nicht).
+3. Der **Webserver holt** sich den Stand per Cronjob mit `scripts/server/pull-deploy.sh`. Dafür sind keine Zugangsdaten nötig, weil das Repo öffentlich ist.
+
+### Einrichtung auf dem Server
+
+Voraussetzungen: `curl`, `tar`, `rsync`.
+
+```sh
+# Skript an einen Ort außerhalb des Webverzeichnisses legen
+curl -fsSL -o ~/pull-deploy.sh https://raw.githubusercontent.com/andibraeu/reclaim-your-internet/main/scripts/server/pull-deploy.sh
+chmod +x ~/pull-deploy.sh
+
+# Einmal von Hand testen
+~/pull-deploy.sh /var/customers/webs/KUNDE/DOMAIN
+```
+
+Cronjob für den Benutzer, dem das Webverzeichnis gehört (bei Froxlor der Kunden-Benutzer), z. B. alle 15 Minuten:
+
+```
+*/15 * * * * $HOME/pull-deploy.sh /var/customers/webs/KUNDE/DOMAIN >/dev/null
+```
+
+Das Skript lädt nur, wenn sich der Branch geändert hat, kopiert erst die neuen Dateien und löscht danach veraltete. `.well-known/` bleibt unangetastet.
+
+### Apache
+
+`public/.htaccess` wird mit ausgeliefert und setzt den Content-Type für `events.ics`, die 404-Seite und Cache-Header (lange für `/_astro/`, kurz für den Rest). Dafür muss in Froxlor `AllowOverride` für die Domain erlaubt sein, was der Standard ist; `mod_headers` sollte aktiv sein.
+
+### Domain
+
+Die Domain wird als Repository-Variable `SITE_URL` hinterlegt (Settings → Secrets and variables → Actions → Variables), z. B. `https://reclaim.example.org`. Gebaut wird immer für den Pfad `/`.
+
+Lokal für eine andere Domain bauen:
 
 ```sh
 SITE=https://reclaim.example.org BASE=/ npm run build
