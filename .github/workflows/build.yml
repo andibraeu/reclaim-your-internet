@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Täglich neu bauen, damit vergangene Events von der Startseite verschwinden
+  # Täglich neu bauen: vergangene Events fallen raus, API-Daten bleiben frisch
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,23 +28,38 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE: https://${{ github.repository_owner }}.github.io
-          BASE: /${{ github.event.repository.name }}
+          # Domain als Repository-Variable SITE_URL hinterlegen (Settings → Variables)
+          SITE: ${{ vars.SITE_URL || 'https://andibraeu.github.io' }}
+          BASE: /
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
+          name: site
           path: dist
+          include-hidden-files: true
+          retention-days: 3
 
-  deploy:
+  # Die fertige Seite landet als einzelner Commit im Branch "deploy".
+  # Der Webserver holt sie von dort ab (scripts/server/pull-deploy.sh).
+  publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - name: Branch "deploy" aktualisieren
+        working-directory: dist
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b deploy --object-format=sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build von ${GITHUB_SHA::12} ($(date -u +%F))"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy
