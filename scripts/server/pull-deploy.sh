@@ -36,7 +36,11 @@ curl -fsSL "https://codeload.github.com/$REPO/tar.gz/$sha" \
 
 # Neue Dateien zuerst kopieren, alte erst danach löschen.
 # .well-known bleibt unangetastet (z. B. für Let's Encrypt).
-rsync -a --delete-after --exclude='/.well-known/' "$tmp"/ "$TARGET"/
+# Bewusst nicht -a: Rechte, Besitzer und Gruppe des Webverzeichnisses selbst
+# sollen bleiben, wie Froxlor sie gesetzt hat (mktemp legt den temporären
+# Ordner mit 700 an, -a würde das auf das Webverzeichnis übertragen).
+# Neue Dateien bekommen lesbare Rechte, unabhängig vom umask des Cronjobs.
+rsync -rlt --delete-after --chmod=D755,F644 --exclude='/.well-known/' "$tmp"/ "$TARGET"/
 
 echo "$sha" > "$STATE_DIR/deployed"
 echo "Seite auf Stand ${sha%"${sha#????????????}"} aktualisiert"
