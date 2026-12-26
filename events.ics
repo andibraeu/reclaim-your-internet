@@ -1,0 +1,182 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freifunk//Reclaim your Internet//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:25 Jahre Freifunk
+BEGIN:VEVENT
+UID:2026-12-40c3@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261231
+SUMMARY:40C3 – 40. Chaos Communication Congress
+LOCATION:Hamburg
+DESCRIPTION:Auftakt ins Jubiläumsjahr: Freifunk ist auf dem Congress vert
+ reten.
+URL:https://events.ccc.de/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-fosdem@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270201
+SUMMARY:FOSDEM
+LOCATION:Brüssel
+DESCRIPTION:Europas großes Treffen der Open-Source-Szene. Freifunk-Beteil
+ igung noch offen.
+URL:https://fosdem.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-chemnitzer-linux-tage@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:Chemnitzer Linux-Tage
+LOCATION:Chemnitz
+DESCRIPTION:Vortrag in Planung.
+URL:https://chemnitzer.linux-tage.de/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-easterhegg@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Easterhegg
+LOCATION:Ort folgt
+DESCRIPTION:Termin: ab 26. März 2027\nDas Ostertreffen des CCC.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-hack-im-pott@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270315
+SUMMARY:Hack im Pott
+LOCATION:WIR-Haus Wülfrath
+DESCRIPTION:Chaospott und Freifunk im Neanderland\nHackwochenende im Ruhr
+ gebiet.
+URL:https://hackimpott.de/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-grazer-linuxtage@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270404
+SUMMARY:Grazer Linuxtage
+LOCATION:Graz
+URL:https://www.linuxtage.at/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-thueringen@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Community-Event Thüringen
+LOCATION:Thüringen
+DESCRIPTION:Freifunk-Communities in Thüringen\nDetails folgen.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-wcw@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270510
+SUMMARY:Wireless Community Weekend
+LOCATION:Berlin
+DESCRIPTION:Das jährliche Treffen der Freifunk-Communities.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-sommerfest-nordhessen@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Sommerfest Freifunk Nordhessen
+LOCATION:Bad Arolsen
+DESCRIPTION:Freifunk Nordhessen
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-maker-faire-luebeck@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270712
+SUMMARY:Maker Faire Lübeck
+LOCATION:Lübeck
+DESCRIPTION:Freifunk Lübeck
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-tuebix@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270705
+SUMMARY:Tübix
+LOCATION:Tübingen
+DESCRIPTION:Linux- und Open-Source-Tag in Tübingen.
+URL:https://www.tuebix.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-ccc-camp@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Chaos Communication Camp
+LOCATION:Ort folgt
+DESCRIPTION:Termin: August\, Termin folgt
+URL:https://events.ccc.de/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-froscon@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270906
+SUMMARY:FrOSCon
+LOCATION:Sankt Augustin
+URL:https://froscon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-kielux@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270919
+SUMMARY:Kielux
+LOCATION:Kiel
+DESCRIPTION:Termin noch nicht bestätigt.
+URL:https://www.kielux.de/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-mrmcd@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:MRMCD
+LOCATION:Darmstadt
+DESCRIPTION:Termin: voraussichtlich 3. bis 5. September
+URL:https://mrmcd.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-nook@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Nacht des offenen Wissens (NooK)
+LOCATION:Lübeck
+DESCRIPTION:Termin: November\, Termin folgt\nFreifunk Lübeck
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-sfscon@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271115
+SUMMARY:SFSCon
+LOCATION:Bozen
+DESCRIPTION:Termin noch nicht bestätigt.
+URL:https://www.sfscon.it/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-41c3@reclaim-your-internet.freifunk
+DTSTAMP:20261226T110223Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271231
+SUMMARY:41C3 – 41. Chaos Communication Congress
+LOCATION:Hamburg
+DESCRIPTION:Termin: voraussichtlich 27. bis 30. Dezember\nAbschluss des J
+ ubiläumsjahres.
+URL:https://events.ccc.de/
+END:VEVENT
+END:VCALENDAR
