@@ -40,14 +40,14 @@
         },
         {
           "name": "DNS-over-HTTPS",
-          "description": "DNS-over-HTTPS Server",
-          "externalUri": "doh.ffmuc.net",
+          "description": "DNS-over-HTTPS Server - doh.ffmuc.net",
+          "externalUri": "https://doh.ffmuc.net",
           "internalUri": ""
         },
         {
           "name": "DNS-over-TLS",
-          "description": "DNS-over-TLS Server",
-          "externalUri": "dot.ffmuc.net",
+          "description": "DNS-over-TLS Server - dot.ffmuc.net",
+          "externalUri": "https://dot.ffmuc.net",
           "internalUri": ""
         },
         {
